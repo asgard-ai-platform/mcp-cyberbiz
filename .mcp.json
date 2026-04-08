@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "mcp-cyberbiz": {
+      "command": "python3",
+      "args": ["mcp_server.py"],
+      "cwd": ".",
+      "env": {
+        "CYBERBIZ_USERNAME": "${CYBERBIZ_USERNAME}",
+        "CYBERBIZ_SECRET": "${CYBERBIZ_SECRET}"
+      }
+    }
+  }
+}

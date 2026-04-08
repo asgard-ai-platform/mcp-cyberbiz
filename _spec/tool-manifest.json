@@ -1,0 +1,2612 @@
+{
+  "repo": "mcp-cyberbiz",
+  "platform": "CYBERBIZ",
+  "version": "0.1.0",
+  "auth": {
+    "type": "hmac-sha256",
+    "env_vars": [
+      "CYBERBIZ_USERNAME",
+      "CYBERBIZ_SECRET"
+    ],
+    "base_url": "https://api.cyberbiz.co"
+  },
+  "domains": {
+    "collection": {
+      "file": "collection_tools.py",
+      "tool_count": 12
+    },
+    "content": {
+      "file": "content_tools.py",
+      "tool_count": 7
+    },
+    "promotion": {
+      "file": "promotion_tools.py",
+      "tool_count": 11
+    },
+    "branch_store": {
+      "file": "branch_store_tools.py",
+      "tool_count": 8
+    },
+    "custom_field": {
+      "file": "custom_field_tools.py",
+      "tool_count": 4
+    },
+    "customer": {
+      "file": "customer_tools.py",
+      "tool_count": 25
+    },
+    "invoice": {
+      "file": "invoice_tools.py",
+      "tool_count": 2
+    },
+    "stock": {
+      "file": "stock_tools.py",
+      "tool_count": 11
+    },
+    "order": {
+      "file": "order_tools.py",
+      "tool_count": 10
+    },
+    "pos": {
+      "file": "pos_tools.py",
+      "tool_count": 6
+    },
+    "product": {
+      "file": "product_tools.py",
+      "tool_count": 16
+    }
+  },
+  "tools": [
+    {
+      "name": "get_add_buy_collections",
+      "domain": "collection",
+      "method": "GET",
+      "path": "/v1/add_buy_collections",
+      "summary": "取得所有加價購群組",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_add_buy_collections_detail",
+      "domain": "collection",
+      "method": "GET",
+      "path": "/v1/add_buy_collections/{add_buy_collection_id}",
+      "summary": "透過加價購群組 ID 取得該加價購群組",
+      "path_params": [
+        "add_buy_collection_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_assets_pictures",
+      "domain": "content",
+      "method": "GET",
+      "path": "/v1/assets/pictures",
+      "summary": "取得商家 CKeditor 圖庫中的所有圖片",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_blogs",
+      "domain": "content",
+      "method": "GET",
+      "path": "/v1/blogs",
+      "summary": "取得所有部落格",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_blogs_detail",
+      "domain": "content",
+      "method": "GET",
+      "path": "/v1/blogs/{blog_id}",
+      "summary": "以 ID 取得部落格",
+      "path_params": [
+        "blog_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_blogs_articles",
+      "domain": "content",
+      "method": "GET",
+      "path": "/v1/blogs/{blog_id}/articles",
+      "summary": "取得部落格所有文章",
+      "path_params": [
+        "blog_id"
+      ],
+      "query_params": [
+        {
+          "name": "published",
+          "type": "boolean",
+          "required": false,
+          "description": "依發佈狀態篩選"
+        },
+        {
+          "name": "pinned",
+          "type": "boolean",
+          "required": false,
+          "description": "依置頂狀態篩選"
+        },
+        {
+          "name": "created_at_min",
+          "type": "string",
+          "required": false,
+          "description": "依最早建立時間篩選"
+        },
+        {
+          "name": "created_at_max",
+          "type": "string",
+          "required": false,
+          "description": "依最晚建立時間篩選"
+        },
+        {
+          "name": "tag",
+          "type": "string",
+          "required": false,
+          "description": "依標籤名稱篩選"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "依文章標題搜尋"
+        },
+        {
+          "name": "author",
+          "type": "string",
+          "required": false,
+          "description": "依作者名稱搜尋"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_blogs_articles_detail",
+      "domain": "content",
+      "method": "GET",
+      "path": "/v1/blogs/{blog_id}/articles/{article_id}",
+      "summary": "以 ID 取得文章",
+      "path_params": [
+        "blog_id",
+        "article_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_blogs_articles_tags",
+      "domain": "content",
+      "method": "GET",
+      "path": "/v1/blogs/{blog_id}/articles/{article_id}/tags",
+      "summary": "取得文章所有標籤",
+      "path_params": [
+        "blog_id",
+        "article_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_blogs_seo_meta_tags",
+      "domain": "content",
+      "method": "GET",
+      "path": "/v1/blogs/{blog_id}/seo_meta_tags",
+      "summary": "取得部落格 SEO 標籤",
+      "path_params": [
+        "blog_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_bonus_rule",
+      "domain": "promotion",
+      "method": "GET",
+      "path": "/v1/bonus_rule",
+      "summary": "取得商店會員紅利積點規則",
+      "path_params": [],
+      "query_params": []
+    },
+    {
+      "name": "get_branch_stores",
+      "domain": "branch_store",
+      "method": "GET",
+      "path": "/v1/branch_stores",
+      "summary": "取得所有門市資訊",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_branch_stores_payments",
+      "domain": "branch_store",
+      "method": "GET",
+      "path": "/v1/branch_stores/payments",
+      "summary": "取得門市取貨可用付款方式",
+      "path_params": [],
+      "query_params": []
+    },
+    {
+      "name": "get_branch_stores_detail",
+      "domain": "branch_store",
+      "method": "GET",
+      "path": "/v1/branch_stores/{branch_store_id}",
+      "summary": "透過門市 ID 取得門市資訊",
+      "path_params": [
+        "branch_store_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_branch_stores_prepare_delivery_config",
+      "domain": "branch_store",
+      "method": "GET",
+      "path": "/v1/branch_stores/{branch_store_id}/prepare_delivery_config",
+      "summary": "透過門市 ID 取得該門市的備貨設定",
+      "path_params": [
+        "branch_store_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_branch_stores_shipping_rates",
+      "domain": "branch_store",
+      "method": "GET",
+      "path": "/v1/branch_stores/{branch_store_id}/shipping_rates",
+      "summary": "透過門市 ID 取得該門市的所有門市運費設定",
+      "path_params": [
+        "branch_store_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_branch_stores_shipping_rates_detail",
+      "domain": "branch_store",
+      "method": "GET",
+      "path": "/v1/branch_stores/{branch_store_id}/shipping_rates/{shipping_rate_id}",
+      "summary": "透過門市 ID 與門市運費設定 ID 取得門市運費設定",
+      "path_params": [
+        "branch_store_id",
+        "shipping_rate_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_branch_stores_users",
+      "domain": "branch_store",
+      "method": "GET",
+      "path": "/v1/branch_stores/{branch_store_id}/users",
+      "summary": "透過門市 ID 取得該門市的所有門市店員資訊",
+      "path_params": [
+        "branch_store_id"
+      ],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_branch_stores_users_detail",
+      "domain": "branch_store",
+      "method": "GET",
+      "path": "/v1/branch_stores/{branch_store_id}/users/{user_id}",
+      "summary": "透過門市 ID 與門市人員 ID 取得門市店員資訊",
+      "path_params": [
+        "branch_store_id",
+        "user_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_custom_collections",
+      "domain": "collection",
+      "method": "GET",
+      "path": "/v1/custom_collections",
+      "summary": "取得所有自訂群組",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_custom_collections_detail",
+      "domain": "collection",
+      "method": "GET",
+      "path": "/v1/custom_collections/{custom_collection_id}",
+      "summary": "透過自訂群組 ID 取得該自訂群組",
+      "path_params": [
+        "custom_collection_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_custom_field_types",
+      "domain": "custom_field",
+      "method": "GET",
+      "path": "/v1/custom_field_types",
+      "summary": "取得所有自訂欄位類型",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_custom_field_types_detail",
+      "domain": "custom_field",
+      "method": "GET",
+      "path": "/v1/custom_field_types/{custom_field_type_id}",
+      "summary": "透過自訂欄位類型 ID 取得該自訂欄位類型",
+      "path_params": [
+        "custom_field_type_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_custom_fields",
+      "domain": "custom_field",
+      "method": "GET",
+      "path": "/v1/custom_fields",
+      "summary": "取得所有自訂欄位",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "custom_field_type",
+          "type": "string",
+          "required": true,
+          "description": "欲搜尋的自訂欄位類型"
+        }
+      ]
+    },
+    {
+      "name": "get_custom_fields_detail",
+      "domain": "custom_field",
+      "method": "GET",
+      "path": "/v1/custom_fields/{custom_field_name}",
+      "summary": "透過自訂欄位的 name 取得該自訂欄位",
+      "path_params": [
+        "custom_field_name"
+      ],
+      "query_params": [
+        {
+          "name": "custom_field_type",
+          "type": "string",
+          "required": true,
+          "description": "欲搜尋的自訂欄位類型"
+        }
+      ]
+    },
+    {
+      "name": "get_customers",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers",
+      "summary": "取得所有顧客資料",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "updated_at_start_time",
+          "type": "string",
+          "required": false,
+          "description": "顧客資料更新起始時間 (YYYY-MM-DD hh:mm:ss)"
+        },
+        {
+          "name": "updated_at_end_time",
+          "type": "string",
+          "required": false,
+          "description": "顧客資料更新結束時間 (YYYY-MM-DD hh:mm:ss)"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_customers_customer_groups",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/customer_groups",
+      "summary": "取得所有顧客群組",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        },
+        {
+          "name": "customer_group_ids",
+          "type": "string",
+          "required": false,
+          "description": "欲搜尋顧客群組 IDs(逗號分隔)"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "欲搜尋顧客群組 名稱"
+        },
+        {
+          "name": "group_type",
+          "type": "string",
+          "required": false,
+          "description": "欲搜尋顧客群組 類別 ([default] ORFM預設分群; [custom] 自訂分群)"
+        }
+      ]
+    },
+    {
+      "name": "get_customers_customer_groups_check_status",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/customer_groups/check_status/{job_id}",
+      "summary": "取得群組內顧客資訊",
+      "path_params": [
+        "job_id"
+      ],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_customers_default_gender_options",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/default_gender_options",
+      "summary": "取得預設顧客註冊欄位「性別」，除了男性與女性",
+      "path_params": [],
+      "query_params": []
+    },
+    {
+      "name": "get_customers_get_customer_id",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/get_customer_id",
+      "summary": "透過顧客 Email 或手機取得顧客 ID",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "customer_emails",
+          "type": "string",
+          "required": false,
+          "description": "欲搜尋的顧客 Emails，用逗點分隔"
+        },
+        {
+          "name": "customer_mobiles",
+          "type": "string",
+          "required": false,
+          "description": "欲搜尋的顧客手機，用逗點分隔"
+        }
+      ]
+    },
+    {
+      "name": "get_customers_get_customer_id_by_name",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/get_customer_id_by_name",
+      "summary": "透過顧客姓名取得顧客 ID (後綴模糊搜尋)，如 A 可以找到 Andy、amy、Allen，但無法找到 Cathy",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "customer_name",
+          "type": "string",
+          "required": true,
+          "description": "欲搜尋的顧客姓名"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "最多筆數(最多 50)"
+        }
+      ]
+    },
+    {
+      "name": "get_customers_tags",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/tags",
+      "summary": "取得所有顧客標籤",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_customers_detail",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}",
+      "summary": "透過顧客 ID 取得該顧客資料",
+      "path_params": [
+        "customer_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_customers_account_activation_url",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/account_activation_url",
+      "summary": "取得顧客帳戶啟用連結",
+      "path_params": [
+        "customer_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_customers_bonus_points",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/bonus_points",
+      "summary": "透過顧客 ID 取得該顧客的所有紅利",
+      "path_params": [
+        "customer_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_customers_coupons",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/coupons",
+      "summary": "透過顧客 ID 取得該顧客的所有個人優惠券",
+      "path_params": [
+        "customer_id"
+      ],
+      "query_params": [
+        {
+          "name": "order_price_threshold_lteq",
+          "type": "number",
+          "required": false,
+          "description": "最小消費金額大於等於"
+        },
+        {
+          "name": "coupon_types",
+          "type": "string",
+          "required": false,
+          "description": "折扣種類 ([amount] 金額; [percent] 百分比; [free_shipping] 免運; [gift] 贈品) (逗點區隔)"
+        },
+        {
+          "name": "tags",
+          "type": "string",
+          "required": false,
+          "description": "有綁定的商品標籤 (逗點區隔)"
+        },
+        {
+          "name": "only_valid",
+          "type": "boolean",
+          "required": false,
+          "description": "目前可使用"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_customers_coupons_detail",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/coupons/{coupon_id}",
+      "summary": "透過顧客 ID 與優惠券 ID 取得個人優惠券",
+      "path_params": [
+        "customer_id",
+        "coupon_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_customers_custom_fields",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/custom_fields",
+      "summary": "透過顧客 ID 取得該顧客的所有自訂欄位",
+      "path_params": [
+        "customer_id"
+      ],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_customers_custom_fields_detail",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/custom_fields/{custom_field_id}",
+      "summary": "透過顧客 ID 與自訂欄位 ID 取得自訂欄位",
+      "path_params": [
+        "customer_id",
+        "custom_field_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_customers_customer_cart_items",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/customer_cart_items",
+      "summary": "透過顧客 ID 取得 EC 購物車未結帳商品",
+      "path_params": [
+        "customer_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_customers_message_posts",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/message_posts",
+      "summary": "透過顧客 ID 取得該顧客的所有客服問答",
+      "path_params": [
+        "customer_id"
+      ],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_customers_orders",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/orders",
+      "summary": "透過顧客 ID 取得該顧客的所有訂單",
+      "path_params": [
+        "customer_id"
+      ],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_customers_other_valid_orders",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/other_valid_orders",
+      "summary": "透過顧客 ID 取得該顧客的所有其他通路有效訂單",
+      "path_params": [
+        "customer_id"
+      ],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_customers_other_valid_orders_detail",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/other_valid_orders/{other_valid_order_id}",
+      "summary": "透過顧客 ID 與自訂欄位 ID 取得其他通路有效訂單",
+      "path_params": [
+        "customer_id",
+        "other_valid_order_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_customers_recent_purchases",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/recent_purchases",
+      "summary": "透過顧客 ID 取得最近有效訂單的購買商品",
+      "path_params": [
+        "customer_id"
+      ],
+      "query_params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "required": true,
+          "description": "起始日期 (YYYY-MM-DD)"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "required": true,
+          "description": "結束日期 (YYYY-MM-DD)"
+        },
+        {
+          "name": "max_products",
+          "type": "integer",
+          "required": true,
+          "description": "取得最大購買商品筆數"
+        }
+      ]
+    },
+    {
+      "name": "get_customers_shop_coupons",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/shop_coupons",
+      "summary": "透過顧客 ID 取得該顧客的全館優惠券",
+      "path_params": [
+        "customer_id"
+      ],
+      "query_params": [
+        {
+          "name": "only_valid",
+          "type": "boolean",
+          "required": false,
+          "description": "只取得目前可使用的全館優惠券"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_customers_shop_coupons_detail",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/shop_coupons/{coupon_id}",
+      "summary": "透過優惠券 ID 取得特定全館優惠券資訊",
+      "path_params": [
+        "customer_id",
+        "coupon_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_customers_spending_overview",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/spending_overview",
+      "summary": "透過顧客 ID 取得該顧客消費概況，包含「累積有效訂單消費金額 」、「累積有效訂單數」與「累積有效訂單平均金額」",
+      "path_params": [
+        "customer_id"
+      ],
+      "query_params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "required": true,
+          "description": "起始日期 (YYYY-MM-DD)"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "required": true,
+          "description": "結束日期 (YYYY-MM-DD)"
+        }
+      ]
+    },
+    {
+      "name": "get_customers_uid_providers",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/uid_providers/{provider_type}",
+      "summary": "透過 顧客 ID 取得 LINE UID",
+      "path_params": [
+        "customer_id",
+        "provider_type"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_customers_vip_info",
+      "domain": "customer",
+      "method": "GET",
+      "path": "/v1/customers/{customer_id}/vip_info",
+      "summary": "透過 顧客 ID 取得 VIP 資料",
+      "path_params": [
+        "customer_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_discounts",
+      "domain": "promotion",
+      "method": "GET",
+      "path": "/v1/discounts",
+      "summary": "取得所有全館活動",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_discounts_detail",
+      "domain": "promotion",
+      "method": "GET",
+      "path": "/v1/discounts/{discount_id}",
+      "summary": "透過全館活動 ID 取得該全館活動",
+      "path_params": [
+        "discount_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_einvoices_get_einvoice",
+      "domain": "invoice",
+      "method": "GET",
+      "path": "/v1/einvoices/get_einvoice",
+      "summary": "透過電子發票號碼取得該電子發票資料",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "invoice_no",
+          "type": "string",
+          "required": true,
+          "description": "欲搜尋的電子發票號碼"
+        }
+      ]
+    },
+    {
+      "name": "get_einvoices",
+      "domain": "invoice",
+      "method": "GET",
+      "path": "/v1/einvoices/{einvoice_id}",
+      "summary": "透過電子發票 ID 取得該電子發票資料",
+      "path_params": [
+        "einvoice_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_inventory_sync_groups",
+      "domain": "stock",
+      "method": "GET",
+      "path": "/v1/inventory_sync_groups",
+      "summary": "取得所有庫存同步群組",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_inventory_sync_groups_detail",
+      "domain": "stock",
+      "method": "GET",
+      "path": "/v1/inventory_sync_groups/{inventory_sync_group_id}",
+      "summary": "透過庫存同步群組 ID 取得該庫存同步群組",
+      "path_params": [
+        "inventory_sync_group_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_limit_collections",
+      "domain": "collection",
+      "method": "GET",
+      "path": "/v1/limit_collections",
+      "summary": "取得所有限購群組",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_limit_collections_detail",
+      "domain": "collection",
+      "method": "GET",
+      "path": "/v1/limit_collections/{limit_collection_id}",
+      "summary": "透過限購群組 ID 取得該限購群組",
+      "path_params": [
+        "limit_collection_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_order_etickets",
+      "domain": "order",
+      "method": "GET",
+      "path": "/v1/order_etickets",
+      "summary": "搜尋票券訂單",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "search_column",
+          "type": "string",
+          "required": false,
+          "description": "欲搜尋票券訂單的搜尋欄位"
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "欲搜尋的關鍵字(留空則取得所有票券訂單)"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_orders",
+      "domain": "order",
+      "method": "GET",
+      "path": "/v1/orders",
+      "summary": "取得所有訂單資料",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "start_time",
+          "type": "string",
+          "required": false,
+          "description": "訂單建立起始時間 (YYYY-MM-DD hh:mm:ss)"
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "required": false,
+          "description": "訂單建立結束時間 (YYYY-MM-DD hh:mm:ss)"
+        },
+        {
+          "name": "updated_at_start_time",
+          "type": "string",
+          "required": false,
+          "description": "訂單更新起始時間 (YYYY-MM-DD hh:mm:ss)"
+        },
+        {
+          "name": "updated_at_end_time",
+          "type": "string",
+          "required": false,
+          "description": "訂單更新結束時間 (YYYY-MM-DD hh:mm:ss)"
+        },
+        {
+          "name": "closed_at_start_time",
+          "type": "string",
+          "required": false,
+          "description": "訂單結案起始時間 (YYYY-MM-DD hh:mm:ss)"
+        },
+        {
+          "name": "closed_at_end_time",
+          "type": "string",
+          "required": false,
+          "description": "訂單結案結束時間 (YYYY-MM-DD hh:mm:ss)"
+        },
+        {
+          "name": "refund_at_start_time",
+          "type": "string",
+          "required": false,
+          "description": "訂單退款起始時間 (YYYY-MM-DD hh:mm:ss)"
+        },
+        {
+          "name": "refund_at_end_time",
+          "type": "string",
+          "required": false,
+          "description": "訂單退款結束時間 (YYYY-MM-DD hh:mm:ss)"
+        },
+        {
+          "name": "cancelled_at_start_time",
+          "type": "string",
+          "required": false,
+          "description": "訂單取消起始時間 (YYYY-MM-DD hh:mm:ss)"
+        },
+        {
+          "name": "cancelled_at_end_time",
+          "type": "string",
+          "required": false,
+          "description": "訂單取消結束時間 (YYYY-MM-DD hh:mm:ss)"
+        },
+        {
+          "name": "statuses",
+          "type": "string",
+          "required": false,
+          "description": "訂單狀態，聯集請用逗點分隔<br> 「已開啟」: open<br> 「已結案」: closed<br> 「已取消」: cancelled"
+        },
+        {
+          "name": "financial_statuses",
+          "type": "string",
+          "required": false,
+          "description": "訂單付款狀態，聯集請用逗點分隔<br> 「等待付款」: pending<br> 「已收到款項」: paid<br> 「貨到付款」: cod<br> 「已匯款未收到」: remitted<br> 「付款失敗」: failed<br> 「待退款」: pending_refund<br> 「待部分退款」: pending_partial_refund<br> 「部分退款」: partial_refunded<br> 「已退款」: refunded"
+        },
+        {
+          "name": "fulfillment_statuses",
+          "type": "string",
+          "required": false,
+          "description": "訂單配送狀態，聯集請用逗點分隔<br> 「未出貨」: unshipped<br> 「準備出貨」: preparing<br> 「部分出貨」: partial<br> 「已出貨」: fulfilled<br> 「已到店」: arrived<br> 「已收貨」: received<br> 「已退貨」: returned<br> 「逾期未取」: expired<br> 「運送異常」: problem"
+        },
+        {
+          "name": "return_statuses",
+          "type": "string",
+          "required": false,
+          "description": "訂單退貨狀態，聯集請用逗點分隔<br> 「不需退貨」: no_need<br> 「退貨申請」: request_return<br> 「退貨中」: returning<br> 「退貨審查」: checking<br> 「拒絕退貨」: refused<br> 「已退貨」: returned<br> 「部分退貨」: partial_return<br> 「原寄件門市」: in_origin_cvs<br> 「轉運中心」: in_hub<br> 「運送異常」: problem"
+        },
+        {
+          "name": "tags",
+          "type": "string",
+          "required": false,
+          "description": "取得特定訂單標籤之訂單，聯集請用逗點分隔。"
+        },
+        {
+          "name": "excluded_tags",
+          "type": "string",
+          "required": false,
+          "description": "排除特定訂單標籤之訂單，聯集請用逗點分隔。"
+        },
+        {
+          "name": "data_source",
+          "type": "string",
+          "required": false,
+          "description": "訂單來源：<br> 「網路商店」：ec<br> 「POS」：pos"
+        },
+        {
+          "name": "vendor",
+          "type": "string",
+          "required": false,
+          "description": "商品來源廠商"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_orders_get_order_id",
+      "domain": "order",
+      "method": "GET",
+      "path": "/v1/orders/get_order_id",
+      "summary": "透過訂單編號取得訂單 ID",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "order_numbers",
+          "type": "string",
+          "required": true,
+          "description": "欲搜尋的訂單編號們，用逗點分隔"
+        }
+      ]
+    },
+    {
+      "name": "get_orders_detail",
+      "domain": "order",
+      "method": "GET",
+      "path": "/v1/orders/{order_id}",
+      "summary": "透過訂單 ID 取得該訂單資料",
+      "path_params": [
+        "order_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_orders_fulfillments",
+      "domain": "order",
+      "method": "GET",
+      "path": "/v1/orders/{order_id}/fulfillments",
+      "summary": "透過訂單 ID 取得該訂單的所有出貨紀錄",
+      "path_params": [
+        "order_id"
+      ],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_orders_fulfillments_detail",
+      "domain": "order",
+      "method": "GET",
+      "path": "/v1/orders/{order_id}/fulfillments/{fulfillment_id}",
+      "summary": "透過訂單 ID 與出貨紀錄 ID 取得出貨紀錄資料",
+      "path_params": [
+        "order_id",
+        "fulfillment_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_orders_returns",
+      "domain": "order",
+      "method": "GET",
+      "path": "/v1/orders/{order_id}/returns",
+      "summary": "透過訂單 ID 取得所有退貨紀錄資訊",
+      "path_params": [
+        "order_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_orders_transactions",
+      "domain": "order",
+      "method": "GET",
+      "path": "/v1/orders/{order_id}/transactions",
+      "summary": "透過訂單 ID 取得該訂單的所有付款紀錄",
+      "path_params": [
+        "order_id"
+      ],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_periodic_orders",
+      "domain": "order",
+      "method": "GET",
+      "path": "/v1/periodic_orders",
+      "summary": "取得所有母訂單資訊",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "preorder_start_at",
+          "type": "string",
+          "required": false,
+          "description": "子訂單成立時間(YYYY-MM-DD hh:mm:ss)"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_periodic_orders_preorders_established",
+      "domain": "order",
+      "method": "GET",
+      "path": "/v1/periodic_orders/{periodic_order_id}/preorders/established",
+      "summary": "取得所有已成立訂單的子訂單資訊",
+      "path_params": [
+        "periodic_order_id"
+      ],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_pos_shop_coupons",
+      "domain": "promotion",
+      "method": "GET",
+      "path": "/v1/pos_shop_coupons",
+      "summary": "取得所有門市優惠券",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_pos_shop_coupons_detail",
+      "domain": "promotion",
+      "method": "GET",
+      "path": "/v1/pos_shop_coupons/{coupon_id}",
+      "summary": "透過門市優惠券 ID 取得該門市優惠券",
+      "path_params": [
+        "coupon_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_pos_shops",
+      "domain": "pos",
+      "method": "GET",
+      "path": "/v1/pos_shops",
+      "summary": "取得所有 POS 商店資訊",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_pos_shops_detail",
+      "domain": "pos",
+      "method": "GET",
+      "path": "/v1/pos_shops/{pos_shop_id}",
+      "summary": "透過 POS 商店 ID 取得該 POS 商店資訊",
+      "path_params": [
+        "pos_shop_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_pos_shops_poses",
+      "domain": "pos",
+      "method": "GET",
+      "path": "/v1/pos_shops/{pos_shop_id}/poses",
+      "summary": "透過 POS 商店 ID 取得該 POS 商店的所有商品",
+      "path_params": [
+        "pos_shop_id"
+      ],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_pos_shops_poses_detail",
+      "domain": "pos",
+      "method": "GET",
+      "path": "/v1/pos_shops/{pos_shop_id}/poses/{pos_id}",
+      "summary": "透過 POS 商店 ID 與 POS 機 ID 取得 POS 機資訊",
+      "path_params": [
+        "pos_shop_id",
+        "pos_id"
+      ],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_pos_shops_product_variants",
+      "domain": "pos",
+      "method": "GET",
+      "path": "/v1/pos_shops/{pos_shop_id}/product_variants",
+      "summary": "透過 POS 商店 ID 取得該 POS 商店的所有商品款式",
+      "path_params": [
+        "pos_shop_id"
+      ],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_pos_shops_products",
+      "domain": "pos",
+      "method": "GET",
+      "path": "/v1/pos_shops/{pos_shop_id}/products",
+      "summary": "透過 POS 商店 ID 取得該 POS 商店的所有商品",
+      "path_params": [
+        "pos_shop_id"
+      ],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_products",
+      "domain": "product",
+      "method": "GET",
+      "path": "/v1/products",
+      "summary": "取得所有商品資料",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_products_bind_shippings",
+      "domain": "product",
+      "method": "GET",
+      "path": "/v1/products/bind_shippings",
+      "summary": "取得目前所有可綁定的物流",
+      "path_params": [],
+      "query_params": []
+    },
+    {
+      "name": "get_products_get_product_description_setting_names",
+      "domain": "product",
+      "method": "GET",
+      "path": "/v1/products/get_product_description_setting_names",
+      "summary": "取得所有商品介紹支援的類型",
+      "path_params": [],
+      "query_params": []
+    },
+    {
+      "name": "get_products_search",
+      "domain": "product",
+      "method": "GET",
+      "path": "/v1/products/search",
+      "summary": "透過搜尋取得商品資料(q 跟 vendor 至少選一項填寫)",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "搜尋關鍵字"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "結果最大筆數"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "資料起始索引"
+        },
+        {
+          "name": "filter_published",
+          "type": "boolean",
+          "required": false,
+          "description": "過濾已發佈的商品"
+        },
+        {
+          "name": "order_by",
+          "type": "string",
+          "required": false,
+          "description": "排序方式"
+        },
+        {
+          "name": "vendor",
+          "type": "string",
+          "required": false,
+          "description": "商品來源廠商"
+        },
+        {
+          "name": "filter_branch_store",
+          "type": "boolean",
+          "required": false,
+          "description": "過濾門市的商品"
+        }
+      ]
+    },
+    {
+      "name": "get_products_search_collection",
+      "domain": "product",
+      "method": "GET",
+      "path": "/v1/products/search/collection",
+      "summary": "透過群組名稱取得商品資料",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "collection_handle",
+          "type": "string",
+          "required": true,
+          "description": "商品群組名稱"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "結果最大筆數"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "資料起始索引"
+        },
+        {
+          "name": "filter_published",
+          "type": "boolean",
+          "required": false,
+          "description": "過濾已發佈的商品"
+        },
+        {
+          "name": "order_by",
+          "type": "string",
+          "required": false,
+          "description": "排序方式"
+        }
+      ]
+    },
+    {
+      "name": "get_products_sku_product_variants",
+      "domain": "product",
+      "method": "GET",
+      "path": "/v1/products/sku/{product_sku}/product_variants",
+      "summary": "透過商品 SKU 取得該商品所有商品款式資料",
+      "path_params": [
+        "product_sku"
+      ],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_products_detail",
+      "domain": "product",
+      "method": "GET",
+      "path": "/v1/products/{product_id}",
+      "summary": "透過商品 ID 取得該商品資料",
+      "path_params": [
+        "product_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_products_bind_shippings_detail",
+      "domain": "product",
+      "method": "GET",
+      "path": "/v1/products/{product_id}/bind_shippings",
+      "summary": "取得特定商品的所有綁定物流",
+      "path_params": [
+        "product_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_products_product_descriptions",
+      "domain": "product",
+      "method": "GET",
+      "path": "/v1/products/{product_id}/product_descriptions",
+      "summary": "透過商品 ID 取得該商品所有商品介紹",
+      "path_params": [
+        "product_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_products_product_descriptions_detail",
+      "domain": "product",
+      "method": "GET",
+      "path": "/v1/products/{product_id}/product_descriptions/{product_description_id}",
+      "summary": "透過商品 ID 與商品介紹 ID 取得該商品介紹",
+      "path_params": [
+        "product_id",
+        "product_description_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_products_product_options",
+      "domain": "product",
+      "method": "GET",
+      "path": "/v1/products/{product_id}/product_options",
+      "summary": "透過商品 ID 取得該商品所有商品選項",
+      "path_params": [
+        "product_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_products_product_options_detail",
+      "domain": "product",
+      "method": "GET",
+      "path": "/v1/products/{product_id}/product_options/{product_option_id}",
+      "summary": "透過商品 ID 與商品選項 ID 取得該商品選項",
+      "path_params": [
+        "product_id",
+        "product_option_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_products_product_photos",
+      "domain": "product",
+      "method": "GET",
+      "path": "/v1/products/{product_id}/product_photos",
+      "summary": "透過商品 ID 取得該商品的所有圖片",
+      "path_params": [
+        "product_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_products_product_tags",
+      "domain": "product",
+      "method": "GET",
+      "path": "/v1/products/{product_id}/product_tags",
+      "summary": "透過商品 ID 取得該商品所有商品標籤",
+      "path_params": [
+        "product_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_products_product_variants",
+      "domain": "product",
+      "method": "GET",
+      "path": "/v1/products/{product_id}/product_variants",
+      "summary": "透過商品 ID 取得該商品所有商品款式資料",
+      "path_params": [
+        "product_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_products_product_variants_detail",
+      "domain": "product",
+      "method": "GET",
+      "path": "/v1/products/{product_id}/product_variants/{product_variant_id}",
+      "summary": "透過商品 ID 與商品款式 ID 取得該商品款式資料",
+      "path_params": [
+        "product_id",
+        "product_variant_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_shop_coupons",
+      "domain": "promotion",
+      "method": "GET",
+      "path": "/v1/shop_coupons",
+      "summary": "取得所有全館優惠券",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "order_price_threshold_lteq",
+          "type": "number",
+          "required": false,
+          "description": "最小消費金額大於等於"
+        },
+        {
+          "name": "coupon_types",
+          "type": "string",
+          "required": false,
+          "description": "折扣種類 ([amount] 金額; [percent] 百分比; [free_shipping] 免運; [gift] 贈品) (逗點區隔)"
+        },
+        {
+          "name": "tags",
+          "type": "string",
+          "required": false,
+          "description": "有綁定的商品標籤 (逗點區隔)"
+        },
+        {
+          "name": "only_valid",
+          "type": "boolean",
+          "required": false,
+          "description": "目前可使用"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_shop_coupons_detail",
+      "domain": "promotion",
+      "method": "GET",
+      "path": "/v1/shop_coupons/{coupon_id}",
+      "summary": "透過全館優惠券 ID 取得該全館優惠券",
+      "path_params": [
+        "coupon_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_smart_collections",
+      "domain": "collection",
+      "method": "GET",
+      "path": "/v1/smart_collections",
+      "summary": "取得所有智慧群組",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_smart_collections_detail",
+      "domain": "collection",
+      "method": "GET",
+      "path": "/v1/smart_collections/{smart_collection_id}",
+      "summary": "透過智慧群組 ID 取得該智慧群組",
+      "path_params": [
+        "smart_collection_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_special_collections",
+      "domain": "collection",
+      "method": "GET",
+      "path": "/v1/special_collections",
+      "summary": "取得所有任選折扣群組",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_special_collections_detail",
+      "domain": "collection",
+      "method": "GET",
+      "path": "/v1/special_collections/{special_collection_id}",
+      "summary": "透過任選折扣群組 ID 取得該任選折扣群組",
+      "path_params": [
+        "special_collection_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_stock_adjustments",
+      "domain": "stock",
+      "method": "GET",
+      "path": "/v1/stock_adjustments",
+      "summary": "取得所有庫存調整紀錄",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "pos_shop_id",
+          "type": "integer",
+          "required": false,
+          "description": "指定 POS 商家 ID (EC ID 為 0)"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_stock_adjustments_items",
+      "domain": "stock",
+      "method": "GET",
+      "path": "/v1/stock_adjustments/items",
+      "summary": "查看庫存調整項目列表",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "pos_shop_id",
+          "type": "integer",
+          "required": false,
+          "description": "指定 POS 商家 ID (EC ID 為 0)"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "required": false,
+          "description": "起始日期 (YYYY-MM-DD)"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "required": false,
+          "description": "截止日期 (YYYY-MM-DD)"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "description": "調整類型<br> 「盤盈」: surplus<br> 「盤虧」: loss<br> 「銷貨」: sold<br> 「退貨」: return"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_stock_adjustments_detail",
+      "domain": "stock",
+      "method": "GET",
+      "path": "/v1/stock_adjustments/{adjustment_id}",
+      "summary": "透過庫存調整紀錄 ID 取得該庫存調整紀錄",
+      "path_params": [
+        "adjustment_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_stock_invoices",
+      "domain": "stock",
+      "method": "GET",
+      "path": "/v1/stock_invoices",
+      "summary": "取得所有出倉單",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "pos_shop_id",
+          "type": "integer",
+          "required": false,
+          "description": "出倉 POS 店 ID (EC ID 為 0)"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "description": "指定狀態<br> 「待確認」: pending<br> 「待出庫」: ready<br> 「處理中」: processing<br> 「已出庫」: done<br> 「已取消」: canceled"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "required": false,
+          "description": "起始建立日期 (YYYY-MM-DD)"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "required": false,
+          "description": "截止建立日期 (YYYY-MM-DD)"
+        },
+        {
+          "name": "target_pos_shop_id",
+          "type": "integer",
+          "required": false,
+          "description": "進倉 POS 店 ID (EC 為 0，第三方為 -1)"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_stock_invoices_detail",
+      "domain": "stock",
+      "method": "GET",
+      "path": "/v1/stock_invoices/{invoice_id}",
+      "summary": "透過出倉單 ID 取得該出倉單",
+      "path_params": [
+        "invoice_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_stock_receipts",
+      "domain": "stock",
+      "method": "GET",
+      "path": "/v1/stock_receipts",
+      "summary": "取得所有進倉單",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "pos_shop_id",
+          "type": "integer",
+          "required": false,
+          "description": "進倉 POS 店 ID (EC ID 為 0)"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "description": "指定狀態<br> 「待確認」: pending<br> 「待入庫」: ready<br> 「處理中」: processing<br> 「已入庫」: done<br> 「已取消」: canceled"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "required": false,
+          "description": "起始建立日期 (YYYY-MM-DD)"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "required": false,
+          "description": "截止建立日期 (YYYY-MM-DD)"
+        },
+        {
+          "name": "source_pos_shop_id",
+          "type": "integer",
+          "required": false,
+          "description": "出倉 POS 店 ID (EC 為 0，第三方為 -1)"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_stock_receipts_detail",
+      "domain": "stock",
+      "method": "GET",
+      "path": "/v1/stock_receipts/{receipt_id}",
+      "summary": "透過進倉單 ID 取得該進倉單",
+      "path_params": [
+        "receipt_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_stock_requisitions",
+      "domain": "stock",
+      "method": "GET",
+      "path": "/v1/stock_requisitions",
+      "summary": "取得所有調倉單",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "pos_shop_id",
+          "type": "integer",
+          "required": false,
+          "description": "POS 店 ID (EC ID 為 0)"
+        },
+        {
+          "name": "source_pos_shop_id",
+          "type": "integer",
+          "required": false,
+          "description": "來源 POS 店 ID (EC ID 為 0)"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "description": "指定狀態<br> 「待確認」: pending<br> 「已確認」: done<br> 「已取消」: canceled"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "required": false,
+          "description": "起始建立日期 (YYYY-MM-DD)"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "required": false,
+          "description": "截止建立日期 (YYYY-MM-DD)"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_stock_requisitions_detail",
+      "domain": "stock",
+      "method": "GET",
+      "path": "/v1/stock_requisitions/{requisition_id}",
+      "summary": "透過調倉單 ID 取得該調倉單",
+      "path_params": [
+        "requisition_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_variant_discount_collections",
+      "domain": "collection",
+      "method": "GET",
+      "path": "/v1/variant_discount_collections",
+      "summary": "取得所有該商店的單品折扣群組",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_variant_discount_collections_detail",
+      "domain": "collection",
+      "method": "GET",
+      "path": "/v1/variant_discount_collections/{variant_discount_collection_id}",
+      "summary": "透過 ID 取得單品折扣群組",
+      "path_params": [
+        "variant_discount_collection_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_vip_collections",
+      "domain": "promotion",
+      "method": "GET",
+      "path": "/v1/vip_collections",
+      "summary": "取得所有 Vip 設定",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page offset to fetch."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results to return per page."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Pad a number of results."
+        }
+      ]
+    },
+    {
+      "name": "get_vip_collections_detail",
+      "domain": "promotion",
+      "method": "GET",
+      "path": "/v1/vip_collections/{vip_collection_id}",
+      "summary": "透過 Vip 設定 ID 取得該 Vip 設定",
+      "path_params": [
+        "vip_collection_id"
+      ],
+      "query_params": []
+    },
+    {
+      "name": "get_vip_groups",
+      "domain": "promotion",
+      "method": "GET",
+      "path": "/v1/vip_groups",
+      "summary": "取得所有 Vip 設定",
+      "path_params": [],
+      "query_params": []
+    },
+    {
+      "name": "get_vip_groups_detail",
+      "domain": "promotion",
+      "method": "GET",
+      "path": "/v1/vip_groups/{vip_group_id}",
+      "summary": "用 ID 取得 VIP 設定",
+      "path_params": [
+        "vip_group_id"
+      ],
+      "query_params": []
+    }
+  ]
+}
