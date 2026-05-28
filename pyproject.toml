@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "CYBERBIZ MCP Server — 112 query tools for CYBERBIZ e-commerce API"
 requires-python = ">=3.10"
 dependencies = [
-    "mcp>=1.5",
+    "mcp>=1.5,<2.0.0",
     "requests>=2.31",
     "pydantic>=2.0",
 ]
