@@ -14,7 +14,7 @@
 ### 1. Install dependencies
 
 ```bash
-pip install mcp requests pydantic
+pip install -e .
 ```
 
 ### 2. Set environment variables

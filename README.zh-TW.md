@@ -14,7 +14,7 @@
 ### 1. 安裝依賴
 
 ```bash
-pip install mcp requests pydantic
+pip install -e .
 ```
 
 ### 2. 設定環境變數

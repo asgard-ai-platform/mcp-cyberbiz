@@ -3,7 +3,7 @@
 ## Development Setup
 
 ```bash
-pip install mcp requests pydantic pytest
+pip install -e . pytest
 ```
 
 ## Adding Write Tools
