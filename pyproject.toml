@@ -11,3 +11,13 @@ dependencies = [
 
 [project.scripts]
 mcp-cyberbiz = "mcp_server:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["mcp_server", "app"]
+
+[tool.setuptools.packages.find]
+include = ["config*", "tools*"]
