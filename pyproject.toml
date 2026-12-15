@@ -2,15 +2,31 @@
 name = "mcp-cyberbiz"
 version = "0.1.0"
 description = "CYBERBIZ MCP Server — 112 query tools for CYBERBIZ e-commerce API"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Asgard AI Platform" }]
 requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
 dependencies = [
-    "mcp>=1.5,<2.0.0",
+    "mcp>=1.5,<2",
     "requests>=2.31",
     "pydantic>=2.0",
 ]
 
 [project.scripts]
 mcp-cyberbiz = "mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/asgard-ai-platform/mcp-cyberbiz"
+Repository = "https://github.com/asgard-ai-platform/mcp-cyberbiz"
+Issues = "https://github.com/asgard-ai-platform/mcp-cyberbiz/issues"
 
 [build-system]
 requires = ["setuptools>=68.0"]
